@@ -1,5 +1,5 @@
-import MeetingRoom from '../../../components/MeetingRoom'
+import MeetingRoomSFU from '../../../components/MeetingRoomSFU'
 
 export default function MeetingPage({ params }) {
-    return <MeetingRoom meetingId={params.id} />
+    return <MeetingRoomSFU meetingId={params.id} />
 }

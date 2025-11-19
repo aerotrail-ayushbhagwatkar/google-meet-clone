@@ -1,20 +1,25 @@
 {
     "name": "google-meet-clone",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "private": true,
     "scripts": {
         "dev": "node server.js",
+        "sfu": "node mediasoup-server.js",
         "build": "next build",
         "start": "NODE_ENV=production node server.js",
+        "start:pm2": "pm2 start ecosystem.config.js",
+        "stop:pm2": "pm2 stop ecosystem.config.js",
+        "restart:pm2": "pm2 restart ecosystem.config.js",
+        "logs:pm2": "pm2 logs",
         "lint": "next lint"
     },
     "dependencies": {
+        "express": "^5.1.0",
         "lucide-react": "^0.292.0",
         "mongoose": "^8.0.0",
         "next": "14.0.4",
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
-        "simple-peer": "^9.11.1",
         "socket.io": "^4.6.0",
         "socket.io-client": "^4.6.0"
     },

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Socket.io Connection Test</title>
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+</head>
+
+<body>
+    <h1>Socket.io Connection Test</h1>
+    <div id="status">Testing connection...</div>
+    <div id="logs" style="margin-top: 20px; font-family: monospace;"></div>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        const logsDiv = document.getElementById('logs');
+
+        function log(message) {
+            console.log(message);
+            logsDiv.innerHTML += message + '<br>';
+        }
+
+        log('🚀 Starting connection test...');
+
+        const socket = io('https://3.110.98.139', {
+            path: '/socket.io/',
+            transports: ['websocket', 'polling'],
+            secure: true,
+            rejectUnauthorized: false
+        });
+
+        socket.on('connect', () => {
+            log('✅ CONNECTED! Socket ID: ' + socket.id);
+            statusDiv.innerHTML = '✅ Connection successful!';
+            statusDiv.style.color = 'green';
+
+            // Test join room
+            socket.emit('join-room', {
+                roomId: 'test-room',
+                userName: 'Test User'
+            });
+            log('📤 Sent join-room event');
+        });
+
+        socket.on('connect_error', (error) => {
+            log('❌ Connection error: ' + error.message);
+            statusDiv.innerHTML = '❌ Connection failed: ' + error.message;
+            statusDiv.style.color = 'red';
+        });
+
+        socket.on('disconnect', () => {
+            log('🔌 Disconnected');
+            statusDiv.innerHTML = '🔌 Disconnected';
+            statusDiv.style.color = 'orange';
+        });
+
+        socket.on('existing-users', (users) => {
+            log('📋 Existing users: ' + JSON.stringify(users));
+        });
+
+        socket.on('user-connected', (data) => {
+            log('👤 User connected: ' + JSON.stringify(data));
+        });
+    </script>
+</body>
+
+</html>
